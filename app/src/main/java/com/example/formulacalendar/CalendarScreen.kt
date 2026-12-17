@@ -1,8 +1,10 @@
 package com.example.formulacalendar
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -11,7 +13,8 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun CalendarScreen(onRaceClick: (Int) -> Unit) {
-    var season by rememberSaveable { mutableIntStateOf(2026) }
+    val currentYear = java.time.Year.now().value
+    var season by rememberSaveable { mutableIntStateOf(currentYear) }
     var races by remember { mutableStateOf(emptyList<Meeting>()) }
     var message by remember { mutableStateOf("") }
 
@@ -30,8 +33,8 @@ fun CalendarScreen(onRaceClick: (Int) -> Unit) {
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(vertical = 16.dp)
             )
-            Row {
-                for (year in 2023..2026) {
+            Row(Modifier.horizontalScroll(rememberScrollState())) {
+                for (year in currentYear downTo 2023) {
                     TextButton(onClick = { season = year }) {
                         Text(if (year == season) "[$year]" else "$year")
                     }
