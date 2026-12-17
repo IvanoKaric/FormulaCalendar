@@ -25,6 +25,11 @@ fun CalendarScreen(onRaceClick: (Int) -> Unit) {
 
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding().padding(horizontal = 16.dp)) {
+            Text(
+                text = "$season Formula 1 Race Calendar",
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.padding(vertical = 16.dp)
+            )
             Row {
                 for (year in 2023..2026) {
                     TextButton(onClick = { season = year }) {
