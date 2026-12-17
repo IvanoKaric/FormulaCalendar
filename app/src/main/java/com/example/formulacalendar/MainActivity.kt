@@ -4,10 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
@@ -26,11 +23,14 @@ class MainActivity : ComponentActivity() {
                         "sessions/{meetingKey}",
                         arguments = listOf(navArgument("meetingKey") { type = NavType.IntType })
                     ) {
-                        val key = it.arguments?.getInt("meetingKey")
-                        // TODO: replace with SessionsScreen
-                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text("Sessions for meeting $key")
-                        }
+                        SessionsScreen(
+                            meetingKey = it.arguments!!.getInt("meetingKey"),
+                            onSessionClick = { key -> nav.navigate("results/$key") }
+                        )
+                    }
+                    composable("results/{sessionKey}") {
+                        // TODO: replace with ResultsScreen
+                        Surface { Text("Results for session ${it.arguments?.getString("sessionKey")}") }
                     }
                 }
             }

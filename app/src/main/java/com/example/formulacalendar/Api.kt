@@ -22,9 +22,21 @@ data class Meeting(
     @SerialName("is_cancelled") val isCancelled: Boolean = false
 )
 
+@Serializable
+data class Session(
+    @SerialName("session_key") val key: Int,
+    @SerialName("session_name") val name: String,
+    @SerialName("date_start") val dateStart: String,
+    @SerialName("is_cancelled") val isCancelled: Boolean = false
+)
+
 interface OpenF1Api {
     @GET("meetings")
     suspend fun meetings(@Query("year") year: Int): List<Meeting>
+    @GET("meetings")
+    suspend fun meetingByKey(@Query("meeting_key") meetingKey: Int): List<Meeting>
+    @GET("sessions")
+    suspend fun sessions(@Query("meeting_key") meetingKey: Int): List<Session>
 }
 
 object F1Repository {
@@ -44,4 +56,16 @@ object F1Repository {
             .filterNot { it.isCancelled }
             .sortedBy { it.dateStart }
             .also { cache[year] = it }
+
+    suspend fun meeting(meetingKey: Int): Meeting? =
+        cache.values.flatten().find { it.key == meetingKey }
+            ?: api.meetingByKey(meetingKey).firstOrNull()
+
+    private val sessionCache = mutableMapOf<Int, List<Session>>()
+
+    suspend fun sessions(meetingKey: Int): List<Session> =
+        sessionCache[meetingKey] ?: api.sessions(meetingKey)
+            .filterNot { it.isCancelled }
+            .sortedBy { it.dateStart }
+            .also { sessionCache[meetingKey] = it }
 }
