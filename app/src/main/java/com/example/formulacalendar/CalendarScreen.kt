@@ -14,6 +14,8 @@ import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 
 @Composable
 fun CalendarScreen(onRaceClick: (Int) -> Unit) {
@@ -32,15 +34,35 @@ fun CalendarScreen(onRaceClick: (Int) -> Unit) {
 
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding().padding(horizontal = 16.dp)) {
-            Text(
-                text = "$season Formula 1 Race Calendar",
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(vertical = 16.dp)
-            )
+            Card(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFE10600))
+            ) {
+                Column(Modifier.padding(20.dp)) {
+                    Text(
+                        text = "$season SEASON",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = 0.8f)
+                    )
+                    Text(
+                        text = "Formula 1 Race Calendar",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            }
             Row(Modifier.horizontalScroll(rememberScrollState())) {
                 for (year in currentYear downTo 2023) {
-                    TextButton(onClick = { season = year }) {
-                        Text(if (year == season) "[$year]" else "$year")
+                    val selected = year == season
+                    TextButton(
+                        onClick = { season = year },
+                        colors = ButtonDefaults.textButtonColors(
+                            containerColor = if (selected) Color(0xFFE10600) else Color.Transparent,
+                            contentColor = if (selected) Color.White else Color.Gray
+                        )
+                    ) {
+                        Text("$year")
                     }
                 }
             }
