@@ -18,7 +18,8 @@ data class Meeting(
     @SerialName("circuit_short_name") val circuit: String = "",
     @SerialName("date_start") val dateStart: String,
     @SerialName("date_end") val dateEnd: String,
-    @SerialName("gmt_offset") val gmtOffset: String
+    @SerialName("gmt_offset") val gmtOffset: String,
+    @SerialName("is_cancelled") val isCancelled: Boolean = false
 )
 
 interface OpenF1Api {
@@ -40,6 +41,7 @@ object F1Repository {
     suspend fun meetings(year: Int): List<Meeting> =
         cache[year] ?: api.meetings(year)
             .filterNot { it.name.contains("Testing", ignoreCase = true) }
+            .filterNot { it.isCancelled }
             .sortedBy { it.dateStart }
             .also { cache[year] = it }
 }

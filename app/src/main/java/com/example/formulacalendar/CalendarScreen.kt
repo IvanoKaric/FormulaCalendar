@@ -25,10 +25,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 
-private val Red = Color(0xFFE10600)
-private val Background = Color(0xFF131318)
-private val CardColor = Color(0xFF1D1D26)
-private val Muted = Color(0xFF9494A0)
+val Red = Color(0xFFE10600)
+val Background = Color(0xFF131318)
+val CardColor = Color(0xFF1D1D26)
+val Muted = Color(0xFF9494A0)
 
 @Composable
 fun CalendarScreen(onRaceClick: (Int) -> Unit) {
