@@ -10,6 +10,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @Composable
 fun CalendarScreen(onRaceClick: (Int) -> Unit) {
@@ -49,11 +53,22 @@ fun CalendarScreen(onRaceClick: (Int) -> Unit) {
                         Column(Modifier.padding(16.dp)) {
                             Text("Round ${index + 1}", style = MaterialTheme.typography.labelMedium)
                             Text(race.name, style = MaterialTheme.typography.titleMedium)
-                            Text(race.dateStart.take(10))
+                            Text(race.circuit, style = MaterialTheme.typography.bodyMedium)
+                            Text(weekendRange(race))
                         }
                     }
                 }
             }
         }
     }
+}
+
+fun weekendRange(race: Meeting): String {
+    val zone = ZoneId.systemDefault()
+    val format = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)
+
+    fun local(date: String) =
+        OffsetDateTime.parse(date).atZoneSameInstant(zone).format(format)
+
+    return "${local(race.dateStart)} – ${local(race.dateEnd)}"
 }

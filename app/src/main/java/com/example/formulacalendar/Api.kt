@@ -15,7 +15,10 @@ data class Meeting(
     @SerialName("meeting_name") val name: String,
     @SerialName("country_name") val country: String? = null,
     val location: String? = null,
-    @SerialName("date_start") val dateStart: String
+    @SerialName("circuit_short_name") val circuit: String = "",
+    @SerialName("date_start") val dateStart: String,
+    @SerialName("date_end") val dateEnd: String,
+    @SerialName("gmt_offset") val gmtOffset: String
 )
 
 interface OpenF1Api {
